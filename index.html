@@ -200,7 +200,10 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
 .creds > div{position:relative;padding:4px clamp(14px,2.2vw,32px)}
 .creds > div:first-child{padding-left:0}
 .creds > div + div{border-left:1px solid var(--rule)}
-.creds svg{display:block;width:26px;height:26px;margin-bottom:16px;color:var(--green-deep)}
+.creds > div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-content:start}
+.creds svg{grid-column:1;grid-row:1;align-self:center;display:block;width:18px;height:18px;color:var(--green-deep)}
+.creds > div > b{grid-column:2;grid-row:1}
+.creds > div > span{grid-column:2}
 .creds b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.4;letter-spacing:-.03em}
 .nw{white-space:nowrap}
 .creds .moel{display:inline-block;width:.95em;height:.95em;margin:0 .3em .12em 0;vertical-align:middle}
@@ -347,7 +350,6 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
 .docs figcaption span{font-size:.88rem;color:var(--mute)}
 @media (max-width:1000px){.docs{grid-template-columns:1fr 1fr}.docs figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
 @media (min-width:641px) and (max-width:1000px){.creds{grid-template-columns:1fr 1fr;row-gap:32px}.creds > div:nth-child(3){border-left:0;padding-left:0}.creds b{white-space:nowrap}}
-@media (max-width:340px){.creds > div b{font-size:.95rem}.creds > div.rv:nth-child(odd){padding-right:6px}}
 @media (max-width:640px){.acts{grid-template-columns:1fr}.docs{gap:18px 14px}.docs figcaption b{font-size:.92rem}.docs figcaption span{font-size:.8rem}}
 
 @media (max-width:1000px){
@@ -379,18 +381,18 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
   .hero h1{font-size:min(6.2vw,1.75rem)}
   .chip img{height:32px}
   .hero .cta .btn{flex:1 1 100%}
-  .creds{grid-template-columns:1fr 1fr;row-gap:28px}
-  .creds > div,.creds > div:first-child{padding:0 14px 0 0}
+  .creds{grid-template-columns:max-content max-content;justify-content:space-between;column-gap:10px;row-gap:26px}
+  .creds > div,.creds > div:first-child{padding:0}
   .creds > div + div{border-left:0}
-  .creds svg{width:22px;height:22px;margin-bottom:10px}
+  .creds svg{width:15px;height:15px}
+  .creds > div{column-gap:6px}
   .arrows{display:none}
   .record .cols{grid-template-columns:1fr}
   .contact dl div{grid-template-columns:1fr;gap:2px}
   .foot{padding-bottom:104px}
   .hero .cta{display:none}
   .hero-copy{padding-bottom:40px}
-  .creds b{font-size:1.04rem;white-space:nowrap}
-  .creds > div:nth-child(even){padding-right:0}
+  .creds b{font-size:1rem;white-space:nowrap}
   .creds span{font-size:.86rem}
   .dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
   .dock a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;font-weight:700}
@@ -407,6 +409,8 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
   .slide img,.stage.ready .slide img{transform:none}
   .bars button.on::after{transform:scaleX(1)}
 }
+@media (max-width:373px){.creds{grid-template-columns:1fr;row-gap:18px}}
+@media (min-width:374px) and (max-width:399px){.creds > div > b{font-size:.94rem}}
 </style>
 </head>
 <body>
@@ -487,10 +491,10 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
   </div>
 
   <section class="creds" aria-label="핵심 요약">
-    <div class="rv"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><path d="M8 13.4l3.4 3.4L18.200 9.800"/></svg><b><img class="moel" src="assets/moel-emblem.png" alt="">고용노동부 지정</b><span>재해예방기술지도 전문기관</span></div>
-    <div class="rv" style="--d:.1s"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><path d="M8 13.4l3.4 3.4L18.200 9.800"/></svg><b>산업안전지도사(건설)</b><span>농어업토목기술사 보유</span></div>
-    <div class="rv" style="--d:.2s"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><path d="M8 13.4l3.4 3.4L18.200 9.800"/></svg><b>공사감독 15년</b><span>한국농어촌공사 <span class="nw">토목 3급</span></span></div>
-    <div class="rv" style="--d:.3s"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="11.2"/><path d="M8 13.4l3.4 3.4L18.200 9.800"/></svg><b>전북도청 기술심의위원</b><span>안전관리 분야</span></div>
+    <div class="rv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6l4.3 4.3L16.6 5.6"/></svg><b><img class="moel" src="assets/moel-emblem.png" alt="">고용노동부 지정</b><span>재해예방기술지도 전문기관</span></div>
+    <div class="rv" style="--d:.1s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6l4.3 4.3L16.6 5.6"/></svg><b>산업안전지도사(건설)</b><span>농어업토목기술사 보유</span></div>
+    <div class="rv" style="--d:.2s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6l4.3 4.3L16.6 5.6"/></svg><b>공사감독 15년</b><span>한국농어촌공사 <span class="nw">토목 3급</span></span></div>
+    <div class="rv" style="--d:.3s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6l4.3 4.3L16.6 5.6"/></svg><b>전북도청 기술심의위원</b><span>안전관리 분야</span></div>
   </section>
 
   <section class="band on-dark" id="services">
