@@ -346,6 +346,8 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
 .docs figcaption b{display:block;font-weight:700;font-size:1rem}
 .docs figcaption span{font-size:.88rem;color:var(--mute)}
 @media (max-width:1000px){.docs{grid-template-columns:1fr 1fr}.docs figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
+@media (min-width:641px) and (max-width:1000px){.creds{grid-template-columns:1fr 1fr;row-gap:32px}.creds > div:nth-child(3){border-left:0;padding-left:0}.creds b{white-space:nowrap}}
+@media (max-width:340px){.creds > div b{font-size:.95rem}.creds > div.rv:nth-child(odd){padding-right:6px}}
 @media (max-width:640px){.acts{grid-template-columns:1fr}.docs{gap:18px 14px}.docs figcaption b{font-size:.92rem}.docs figcaption span{font-size:.8rem}}
 
 @media (max-width:1000px){
@@ -387,7 +389,8 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:22px;backgro
   .foot{padding-bottom:104px}
   .hero .cta{display:none}
   .hero-copy{padding-bottom:40px}
-  .creds b{font-size:1.04rem}
+  .creds b{font-size:1.04rem;white-space:nowrap}
+  .creds > div:nth-child(even){padding-right:0}
   .creds span{font-size:.86rem}
   .dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
   .dock a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;font-weight:700}
